@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DN Holidays | Your Journey, Our Care — South India Car Rentals & Tour Packages</title>
+  <meta name="description" content="DN Holidays offers reliable 24/7 car rentals, airport transfers, and curated South India tour packages from Puducherry to Pondicherry, Kodaikanal, Chennai, and Kerala." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              900: '#0B3B49',
+              800: '#0F4C5C',
+              700: '#16657A',
+            },
+            saffron: {
+              500: '#E36414',
+              600: '#C9540E',
+              50: '#FFF7F2',
+            },
+            sand: '#FAF8F5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+    }
+    .hero-bg {
+      background-image: linear-gradient(to right, rgba(11, 59, 73, 0.92), rgba(15, 76, 92, 0.72)),
+                        url('https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-saffron-500 selection:text-white">
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center group" aria-label="DN Holidays Home">
+          <img src="117664.png" alt="DN Holidays — Your Journey, Our Care" class="h-14 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-105" />
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+          <a href="#home" class="hover:text-ocean-800 transition-colors">Home</a>
+          <a href="#fleet" class="hover:text-ocean-800 transition-colors">Our Fleet</a>
+          <a href="#packages" class="hover:text-ocean-800 transition-colors">Tour Packages</a>
+          <a href="#why-us" class="hover:text-ocean-800 transition-colors">Why Choose Us</a>
+          <a href="#contact" class="hover:text-ocean-800 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Desktop CTAs -->
+        <div class="hidden md:flex items-center gap-3">
+          <a href="tel:+919488240564" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border border-ocean-800/20 text-ocean-800 font-semibold text-sm hover:bg-ocean-800/5 transition-colors">
+            <svg class="w-4 h-4 text-saffron-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            +91 94882 40564
+          </a>
+          <button onclick="openBookingModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white font-semibold text-sm shadow-sm transition-all">
+            Book Now
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-3 shadow-lg">
+      <div class="pb-2 border-b border-slate-100 flex items-center justify-between">
+        <img src="117664.png" alt="DN Holidays" class="h-12 w-auto object-contain" />
+        <span class="text-xs font-semibold text-ocean-800 bg-ocean-800/10 px-2.5 py-1 rounded-full">24/7 Dispatch</span>
+      </div>
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-slate-800 hover:text-saffron-500">Home</a>
+      <a href="#fleet" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-slate-800 hover:text-saffron-500">Our Fleet</a>
+      <a href="#packages" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-slate-800 hover:text-saffron-500">Tour Packages</a>
+      <a href="#why-us" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-slate-800 hover:text-saffron-500">Why Choose Us</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 text-base font-semibold text-slate-800 hover:text-saffron-500">Contact</a>
+      <div class="pt-2 grid grid-cols-2 gap-3">
+        <a href="tel:+919488240564" class="text-center py-2.5 rounded-lg border border-ocean-800 text-ocean-800 font-semibold text-sm">Call 94882 40564</a>
+        <button onclick="toggleMobileMenu(); openBookingModal();" class="py-2.5 rounded-lg bg-saffron-500 text-white font-semibold text-sm">Book Now</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section & Quick-Quote Banner -->
+  <section id="home" class="hero-bg text-white pt-14 pb-20 lg:pt-20 lg:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold tracking-wide text-amber-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Puducherry’s Trusted Travel & Fleet Partner
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold leading-[1.15] tracking-tight">
+            Seamless Journeys Across South India — <span class="text-amber-300">Every Car, Every Destination.</span>
+          </h1>
+          <p class="text-base sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
+            From crisp airport pickups in Chennai to misty hill drives in Kodaikanal, heritage streets of Pondicherry, and serene Kerala backwaters. Clean AC vehicles, vetted chauffeurs, and transparent per-km pricing.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#fleet" class="px-6 py-3.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm sm:text-base shadow-lg shadow-saffron-500/25 transition-all">
+              Explore All Cars
+            </a>
+            <a href="#packages" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base backdrop-blur-sm transition-all">
+              View Tour Packages
+            </a>
+          </div>
+
+          <!-- Trust Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">24/7</p>
+              <p class="text-xs sm:text-sm text-slate-200">Live Trip Dispatch</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-amber-300">100%</p>
+              <p class="text-xs sm:text-sm text-slate-200">Verified Chauffeurs</p>
+            </div>
+            <div>
+              <p class="text-2xl sm:text-3xl font-extrabold text-white">15+</p>
+              <p class="text-xs sm:text-sm text-slate-200">Vehicle Models</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick-Quote Booking Widget -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h2 class="text-xl font-bold text-ocean-900">Get Instant Trip Quote</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Direct WhatsApp confirmation in minutes</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold">No Hidden Charges</span>
+            </div>
+
+            <form id="heroQuoteForm" onsubmit="handleHeroQuote(event)" class="space-y-4">
+              <!-- Trip Type -->
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Trip Type</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="heroTripType" value="Outstation Round-Trip" checked class="peer sr-only" />
+                    <div class="text-center py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-ocean-800 peer-checked:text-white peer-checked:border-ocean-800 transition-all">
+                      Outstation
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="heroTripType" value="Local Hourly Rental" class="peer sr-only" />
+                    <div class="text-center py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-ocean-800 peer-checked:text-white peer-checked:border-ocean-800 transition-all">
+                      Local City
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="heroTripType" value="Airport Pickup / Drop" class="peer sr-only" />
+                    <div class="text-center py-2 px-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 peer-checked:bg-ocean-800 peer-checked:text-white peer-checked:border-ocean-800 transition-all">
+                      Airport Drop
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Pickup City / Location</label>
+                  <input type="text" id="heroPickup" required placeholder="e.g., Puducherry / Chennai" value="Puducherry"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Drop / Destination</label>
+                  <input type="text" id="heroDrop" required placeholder="e.g., Kodaikanal / Kerala"
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Travel Date</label>
+                  <input type="date" id="heroDate" required
+                    class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Preferred Vehicle</label>
+                  <select id="heroCar" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                    <option value="Sedan (Dzire / Etios)">Sedan (4+1 Seater)</option>
+                    <option value="SUV / MUV (Ertiga / Innova Crysta)">SUV / MUV (6+1 / 7+1)</option>
+                    <option value="Hatchback (Swift / WagonR)">Hatchback (4+1 Seater)</option>
+                    <option value="Tempo Traveller (12–17 Seater)">Tempo Traveller (Group)</option>
+                    <option value="Luxury Sedan / Wedding Car">Luxury / Wedding Fleet</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name & Mobile Number</label>
+                <input type="text" id="heroContact" required placeholder="e.g., Karthik — +91 98400 XXXXX"
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                <span>Check Fare & Book via WhatsApp</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Fleet Section (All Types of Cars) -->
+  <section id="fleet" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-saffron-500">All Types of Cars Available</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-900 mt-2">Choose the Right Ride for Your Trip</h2>
+      <p class="text-slate-600 mt-3 text-sm sm:text-base">
+        Whether it’s a quick solo airport transfer, a family hill-station holiday, or a 17-seater group pilgrimage, our well-maintained AC fleet is ready 24/7.
+      </p>
+    </div>
+
+    <!-- Interactive Category Filter Tabs -->
+    <div id="fleetTabs" class="flex flex-wrap justify-center gap-2.5 mb-10">
+      <button onclick="filterFleet('all')" data-filter="all" class="fleet-tab active px-5 py-2.5 rounded-full text-sm font-bold bg-ocean-800 text-white shadow-sm transition-all">
+        All Vehicles
+      </button>
+      <button onclick="filterFleet('hatchback')" data-filter="hatchback" class="fleet-tab px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-ocean-800 transition-all">
+        Hatchbacks
+      </button>
+      <button onclick="filterFleet('sedan')" data-filter="sedan" class="fleet-tab px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-ocean-800 transition-all">
+        Sedans
+      </button>
+      <button onclick="filterFleet('suv')" data-filter="suv" class="fleet-tab px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-ocean-800 transition-all">
+        SUVs / MUVs
+      </button>
+      <button onclick="filterFleet('luxury')" data-filter="luxury" class="fleet-tab px-5 py-2.5 rounded-full text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-ocean-800 transition-all">
+        Luxury & Tempo Travellers
+      </button>
+    </div>
+
+    <!-- Fleet Grid -->
+    <div id="fleetGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Cards populated dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- Popular Tour Packages Section -->
+  <section id="packages" class="py-16 lg:py-24 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-saffron-500">Curated South India Itineraries</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-900 mt-2">Popular Tour Packages</h2>
+        </div>
+        <p class="text-slate-600 max-w-md text-sm sm:text-base">
+          Flexible multi-day packages with dedicated chauffeur, sightseeing stops, and customizable pickup points across Tamil Nadu, Puducherry & Kerala.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Package 1: Pondicherry -->
+        <div class="bg-sand rounded-2xl overflow-hidden border border-slate-200/80 flex flex-col justify-between group hover:shadow-xl transition-all">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80" alt="Pondicherry Heritage & Beach Tour" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-900/90 text-white text-xs font-bold">1–2 Days</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold text-ocean-900">Pondicherry Heritage & Beach Tour</h3>
+              <p class="text-xs text-slate-500 mt-1">White Town • Auroville • Promenade • Paradise Beach • Chunnambar</p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Full-day local sightseeing cab</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Multilingual local route expert</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-slate-500 block">Starts from</span>
+              <span class="text-lg font-extrabold text-ocean-900">₹2,499</span>
+            </div>
+            <button onclick="openBookingModal('Sedan (Dzire / Etios)', 'Pondicherry Heritage & Beach Tour')" class="px-4 py-2 rounded-lg bg-ocean-800 hover:bg-ocean-900 text-white text-xs font-bold transition-colors">
+              Book Package
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 2: Kodaikanal -->
+        <div class="bg-sand rounded-2xl overflow-hidden border border-slate-200/80 flex flex-col justify-between group hover:shadow-xl transition-all">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=800&q=80" alt="Kodaikanal Hill Station Escape" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-saffron-500 text-white text-xs font-bold">2N / 3D Bestseller</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold text-ocean-900">Kodaikanal Hill Station Escape</h3>
+              <p class="text-xs text-slate-500 mt-1">Coaker's Walk • Pillar Rocks • Kodai Lake • Pine Forest • Guna Caves</p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Hill-driving specialist chauffeur</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Pickup from Puducherry / Chennai</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-slate-500 block">Starts from</span>
+              <span class="text-lg font-extrabold text-ocean-900">₹12,999</span>
+            </div>
+            <button onclick="openBookingModal('SUV / MUV (Ertiga / Innova)', 'Kodaikanal Hill Station Escape')" class="px-4 py-2 rounded-lg bg-ocean-800 hover:bg-ocean-900 text-white text-xs font-bold transition-colors">
+              Book Package
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 3: Chennai -->
+        <div class="bg-sand rounded-2xl overflow-hidden border border-slate-200/80 flex flex-col justify-between group hover:shadow-xl transition-all">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80" alt="Chennai Airport & ECR Express" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-900/90 text-white text-xs font-bold">24/7 Express</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold text-ocean-900">Chennai Airport & City Transfers</h3>
+              <p class="text-xs text-slate-500 mt-1">MAA Airport • ECR Mahabalipuram • T. Nagar Shopping • Hospital Visits</p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> On-time flight tracking pickup</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> One-way & round-trip options</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-slate-500 block">Starts from</span>
+              <span class="text-lg font-extrabold text-ocean-900">₹2,999</span>
+            </div>
+            <button onclick="openBookingModal('Sedan (Dzire / Etios)', 'Chennai Airport & City Transfer')" class="px-4 py-2 rounded-lg bg-ocean-800 hover:bg-ocean-900 text-white text-xs font-bold transition-colors">
+              Book Package
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 4: Kerala -->
+        <div class="bg-sand rounded-2xl overflow-hidden border border-slate-200/80 flex flex-col justify-between group hover:shadow-xl transition-all">
+          <div>
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80" alt="Kerala Backwaters & Munnar Hills" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-900/90 text-white text-xs font-bold">3N / 4D+</span>
+            </div>
+            <div class="p-5">
+              <h3 class="text-lg font-bold text-ocean-900">Kerala Backwaters & Hills</h3>
+              <p class="text-xs text-slate-500 mt-1">Munnar Tea Gardens • Alleppey Houseboats • Thekkady • Vagamon</p>
+              <ul class="mt-4 space-y-1.5 text-xs text-slate-700">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Interstate permit included</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Family & honeymoon custom stops</li>
+              </ul>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-3 border-t border-slate-200/70 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] text-slate-500 block">Starts from</span>
+              <span class="text-lg font-extrabold text-ocean-900">₹16,500</span>
+            </div>
+            <button onclick="openBookingModal('Innova Crysta (7+1)', 'Kerala Backwaters & Munnar Tour')" class="px-4 py-2 rounded-lg bg-ocean-800 hover:bg-ocean-900 text-white text-xs font-bold transition-colors">
+              Book Package
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose DN Holidays -->
+  <section id="why-us" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-xs font-extrabold uppercase tracking-widest text-saffron-500">The DN Holidays Promise</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-900 mt-2">Why Travellers Ride With Us</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-ocean-800/10 text-ocean-800 flex items-center justify-center font-bold mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-ocean-900 text-base">24/7 Dispatch & Support</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Early morning 3 AM airport drops or late-night highway assistance—our team tracks every trip live.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-saffron-500/10 text-saffron-500 flex items-center justify-center font-bold mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="font-bold text-ocean-900 text-base">Verified Chauffeurs</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Courteous, uniformed, and background-verified drivers fluent in Tamil, English & regional routes.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-emerald-600/10 text-emerald-700 flex items-center justify-center font-bold mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="font-bold text-ocean-900 text-base">Sanitized AC Fleet</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Every car undergoes interior sanitization, AC check, and tyre inspection before leaving the garage.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center font-bold mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="font-bold text-ocean-900 text-base">Transparent Billing</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Clear per-km rates, driver allowance, and toll details shared upfront—zero last-minute surprises.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm sm:col-span-2 lg:col-span-1">
+        <div class="w-11 h-11 rounded-xl bg-sky-600/10 text-sky-700 flex items-center justify-center font-bold mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-ocean-900 text-base">Personal Trip Care</h3>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">Dedicated coordinator follow-up from pickup to drop-off to ensure complete passenger comfort.</p>
+      </div>
+    </div>
+
+    <!-- Callout Banner -->
+    <div class="mt-14 rounded-3xl bg-gradient-to-r from-ocean-900 to-ocean-700 p-8 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+      <div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold">Need a Custom Wedding Fleet or Corporate Cab?</h3>
+        <p class="text-slate-200 text-sm sm:text-base mt-2 max-w-2xl">
+          We arrange multi-car convoys, luxury bridal cars, and monthly corporate employee transport across Puducherry, Chennai, and Tamil Nadu.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <button onclick="openBookingModal('Luxury / Wedding Fleet', 'Custom Corporate / Wedding Inquiry')" class="px-6 py-3.5 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm shadow-lg transition-all">
+          Request Custom Quote
+        </button>
+        <a href="https://wa.me/919488240564?text=Hi%20DN%20Holidays%2C%20I%20would%20like%20to%20enquire%20about%20a%20car%20booking." target="_blank" rel="noopener" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all">
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer -->
+  <footer id="contact" class="bg-ocean-900 text-slate-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="inline-block bg-white rounded-xl p-2.5 shadow-md">
+            <img src="117664.png" alt="DN Holidays — Your Journey, Our Care" class="h-14 w-auto object-contain" />
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Your trusted travel agency for all types of cars, airport transfers, and curated South Indian holiday tours. Safe rides, honest fares, and 24/7 personal care.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-amber-300 transition-colors">Home</a></li>
+            <li><a href="#fleet" class="hover:text-amber-300 transition-colors">Our Car Fleet</a></li>
+            <li><a href="#packages" class="hover:text-amber-300 transition-colors">Tour Packages</a></li>
+            <li><a href="#why-us" class="hover:text-amber-300 transition-colors">Why Choose DN Holidays</a></li>
+          </ul>
+        </div>
+
+        <!-- Popular Routes -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Popular Routes</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>Puducherry ⇄ Chennai Airport</li>
+            <li>Puducherry ⇄ Kodaikanal / Ooty</li>
+            <li>Puducherry ⇄ Munnar / Kerala</li>
+            <li>Puducherry ⇄ Tirupati / Rameswaram</li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">24/7 Booking Desk</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="text-saffron-500 font-bold">📍</span>
+              <span>Main Road, Puducherry — 605001, India</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-saffron-500 font-bold">📞</span>
+              <a href="tel:+919488240564" class="hover:text-white font-semibold">+91 94882 40564</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-saffron-500 font-bold">💬</span>
+              <a href="https://wa.me/919488240564?text=Hi%20DN%20Holidays%2C%20I%20want%20to%20book%20a%20cab." target="_blank" rel="noopener" class="hover:text-emerald-300 font-semibold">WhatsApp: +91 94882 40564</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-saffron-500 font-bold">✉️</span>
+              <a href="mailto:bookings@dnholidays.in" class="hover:text-white">bookings@dnholidays.in</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+        <p>© 2026 DN Holidays. All rights reserved.</p>
+        <p>All Types of Cars Available • Outstation • Local • Airport • Tours</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="https://wa.me/919488240564?text=Hi%20DN%20Holidays%2C%20I%20need%20a%20cab%20quote." target="_blank" rel="noopener"
+     aria-label="Chat with DN Holidays on WhatsApp"
+     class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-xl transition-transform hover:scale-105">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span class="hidden sm:inline">WhatsApp Us</span>
+  </a>
+
+  <!-- Interactive Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold" aria-label="Close modal">
+        ✕
+      </button>
+
+      <div id="modalFormContainer">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-saffron-500">DN Holidays Instant Reservation</span>
+        <h3 class="text-2xl font-extrabold text-ocean-900 mt-1">Confirm Your Ride Details</h3>
+        <p class="text-xs text-slate-500 mt-1">Zero advance required to lock availability. Our dispatch team will call you shortly.</p>
+
+        <form onsubmit="submitModalBooking(event)" class="mt-5 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="modalName" required placeholder="Enter your name"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp *</label>
+              <input type="tel" id="modalPhone" required placeholder="+91 98XXX XXXXX"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Selected Vehicle *</label>
+              <select id="modalVehicle" onchange="updateModalEstimate()" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-ocean-800">
+                <option value="Hatchback (Swift / WagonR)" data-rate="12">Hatchback (Swift / WagonR) — ₹12/km</option>
+                <option value="Sedan (Dzire / Etios)" data-rate="14">Sedan (Dzire / Etios) — ₹14/km</option>
+                <option value="SUV / MUV (Ertiga / Innova)" data-rate="18">SUV / MUV (Ertiga / Innova) — ₹18/km</option>
+                <option value="Innova Crysta (7+1)" data-rate="21">Innova Crysta (7+1) — ₹21/km</option>
+                <option value="Tempo Traveller (12–17 Seater)" data-rate="26">Tempo Traveller (12–17 Seater) — ₹26/km</option>
+                <option value="Luxury / Wedding Fleet" data-rate="45">Luxury / Wedding Fleet — Custom</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Pickup Date *</label>
+              <input type="date" id="modalDate" required
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Route / Package *</label>
+              <input type="text" id="modalRoute" required placeholder="e.g., Puducherry to Kodaikanal"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Est. Days</label>
+              <input type="number" id="modalDays" min="1" max="30" value="1" oninput="updateModalEstimate()"
+                class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-ocean-800" />
+            </div>
+          </div>
+
+          <!-- Indicative Fare Preview Box -->
+          <div class="p-3.5 rounded-xl bg-sand border border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-ocean-900 block">Indicative Base Estimate (250 km/day)</span>
+              <span class="text-[11px] text-slate-500">Excludes toll, parking & interstate permit</span>
+            </div>
+            <span id="modalEstimateDisplay" class="text-lg font-extrabold text-saffron-600">₹3,500</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 pt-1">
+            <button type="submit" class="w-full py-3 rounded-xl bg-ocean-800 hover:bg-ocean-900 text-white font-bold text-sm transition-all">
+              Submit Request
+            </button>
+            <button type="button" onclick="sendModalToWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all flex items-center justify-center gap-1.5">
+              <span>Send via WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div id="modalSuccessContainer" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl font-bold">
+          ✓
+        </div>
+        <h3 class="text-2xl font-extrabold text-ocean-900">Booking Enquiry Received!</h3>
+        <p id="successSummaryText" class="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed"></p>
+        <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="sendModalToWhatsApp()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+            Also Send on WhatsApp (+91 94882 40564)
+          </button>
+          <button onclick="closeBookingModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "919488240564";
+
+    const fleetData = [
+      {
+        id: 1,
+        name: "Swift / WagonR",
+        category: "hatchback",
+        badge: "Budget City & Solo",
+        seats: "4 + 1 Driver",
+        bags: "2 Cabin Bags",
+        ac: "Dual AC",
+        rate: 12,
+        rateLabel: "₹12 / km",
+        modalOption: "Hatchback (Swift / WagonR)",
+        image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=800&q=80",
+        desc: "Ideal for quick Pondicherry city rides, solo railway transfers, and budget-friendly short trips."
+      },
+      {
+        id: 2,
+        name: "Swift Dzire / Toyota Etios",
+        category: "sedan",
+        badge: "Most Booked Sedan",
+        seats: "4 + 1 Driver",
+        bags: "3 Large Bags",
+        ac: "Climate AC",
+        rate: 14,
+        rateLabel: "₹14 / km",
+        modalOption: "Sedan (Dzire / Etios)",
+        image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
+        desc: "Smooth highway cruiser with generous boot space—top choice for Chennai Airport drops & couples."
+      },
+      {
+        id: 3,
+        name: "Maruti Ertiga / Kia Carens",
+        category: "suv",
+        badge: "Value Family MUV",
+        seats: "6 + 1 Driver",
+        bags: "4 Bags",
+        ac: "Roof Vents AC",
+        rate: 18,
+        rateLabel: "₹18 / km",
+        modalOption: "SUV / MUV (Ertiga / Innova)",
+        image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80",
+        desc: "Spacious 3-row comfort for medium families heading to Kodaikanal, Tirupati, or weekend getaways."
+      },
+      {
+        id: 4,
+        name: "Toyota Innova Crysta",
+        category: "suv",
+        badge: "Premium Touring SUV",
+        seats: "7 + 1 Driver",
+        bags: "5 Large Bags",
+        ac: "Rear Auto AC",
+        rate: 21,
+        rateLabel: "₹21 / km",
+        modalOption: "Innova Crysta (7+1)",
+        image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80",
+        desc: "Unmatched long-distance comfort with captain seats—built for Kerala hill roads and multi-day family tours."
+      },
+      {
+        id: 5,
+        name: "Force Tempo Traveller",
+        category: "luxury",
+        badge: "12 to 17 Seater Group",
+        seats: "12–17 + Driver",
+        bags: "Carrier + Rear",
+        ac: "Individual AC",
+        rate: 26,
+        rateLabel: "₹26 / km",
+        modalOption: "Tempo Traveller (12–17 Seater)",
+        image: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80",
+        desc: "Push-back luxury seating, LED entertainment, and ample luggage carrier for corporate & pilgrimage groups."
+      },
+      {
+        id: 6,
+        name: "Luxury & Wedding Cars",
+        category: "luxury",
+        badge: "VIP & Bridal Events",
+        seats: "4 + 1 Chauffeur",
+        bags: "Executive Boot",
+        ac: "Dual-Zone AC",
+        rate: 45,
+        rateLabel: "Custom Quote",
+        modalOption: "Luxury / Wedding Fleet",
+        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80",
+        desc: "Executive sedans and premium SUVs with uniformed chauffeurs for weddings, VIP guests, and corporate events."
+      }
+    ];
+
+    function renderFleet(filter = "all") {
+      const grid = document.getElementById("fleetGrid");
+      const filtered = filter === "all" ? fleetData : fleetData.filter(car => car.category === filter);
+
+      grid.innerHTML = filtered.map(car => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+          <div>
+            <div class="relative h-52 overflow-hidden bg-slate-100">
+              <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ocean-900/90 text-white text-xs font-bold shadow">
+                ${car.badge}
+              </span>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-white/95 text-ocean-900 text-xs font-extrabold shadow">
+                ${car.rateLabel}
+              </span>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-extrabold text-ocean-900">${car.name}</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${car.desc}</p>
+
+              <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-slate-100 text-[11px] font-semibold text-slate-700">
+                <div class="bg-sand px-2.5 py-2 rounded-lg text-center">
+                  <span class="block text-slate-400 font-normal">Capacity</span>
+                  ${car.seats}
+                </div>
+                <div class="bg-sand px-2.5 py-2 rounded-lg text-center">
+                  <span class="block text-slate-400 font-normal">Luggage</span>
+                  ${car.bags}
+                </div>
+                <div class="bg-sand px-2.5 py-2 rounded-lg text-center">
+                  <span class="block text-slate-400 font-normal">Comfort</span>
+                  ${car.ac}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button onclick="openBookingModal('${car.modalOption}', '')"
+              class="w-full py-3 rounded-xl bg-saffron-500 hover:bg-saffron-600 text-white font-bold text-sm shadow-sm transition-colors">
+              Book This Car
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterFleet(category) {
+      document.querySelectorAll(".fleet-tab").forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200");
+          btn.classList.add("bg-ocean-800", "text-white");
+        } else {
+          btn.classList.remove("bg-ocean-800", "text-white");
+          btn.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+        }
+      });
+      renderFleet(category);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobileMenu");
+      menu.classList.toggle("hidden");
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", toggleMobileMenu);
+
+    function openBookingModal(vehicle = "Sedan (Dzire / Etios)", route = "") {
+      const modal = document.getElementById("bookingModal");
+      document.getElementById("modalFormContainer").classList.remove("hidden");
+      document.getElementById("modalSuccessContainer").classList.add("hidden");
+
+      const vehicleSelect = document.getElementById("modalVehicle");
+      for (let i = 0; i < vehicleSelect.options.length; i++) {
+        if (vehicleSelect.options[i].value === vehicle) {
+          vehicleSelect.selectedIndex = i;
+          break;
+        }
+      }
+
+      if (route) {
+        document.getElementById("modalRoute").value = route;
+      }
+
+      updateModalEstimate();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById("bookingModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updateModalEstimate() {
+      const select = document.getElementById("modalVehicle");
+      const rate = parseInt(select.options[select.selectedIndex].dataset.rate || "14", 10);
+      const days = Math.max(1, parseInt(document.getElementById("modalDays").value || "1", 10));
+      const display = document.getElementById("modalEstimateDisplay");
+
+      if (rate >= 45) {
+        display.textContent = "Custom Quote";
+      } else {
+        const estimate = rate * 250 * days;
+        display.textContent = "₹" + estimate.toLocaleString("en-IN");
+      }
+    }
+
+    function handleHeroQuote(e) {
+      e.preventDefault();
+      const tripType = document.querySelector('input[name="heroTripType"]:checked').value;
+      const pickup = document.getElementById("heroPickup").value;
+      const drop = document.getElementById("heroDrop").value;
+      const date = document.getElementById("heroDate").value;
+      const car = document.getElementById("heroCar").value;
+      const contact = document.getElementById("heroContact").value;
+
+      const text = `Hello DN Holidays! I'd like a fare quote:
+• Trip: ${tripType}
+• Route: ${pickup} to ${drop}
+• Date: ${date}
+• Vehicle: ${car}
+• Contact: ${contact}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function submitModalBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById("modalName").value;
+      const phone = document.getElementById("modalPhone").value;
+      const vehicle = document.getElementById("modalVehicle").value;
+      const date = document.getElementById("modalDate").value;
+      const route = document.getElementById("modalRoute").value;
+
+      document.getElementById("successSummaryText").textContent =
+        `Thank you, ${name}! Your request for a ${vehicle} (${route}) on ${date} has been logged. Our team will reach out to ${phone} within 10 minutes.`;
+
+      document.getElementById("modalFormContainer").classList.add("hidden");
+      document.getElementById("modalSuccessContainer").classList.remove("hidden");
+    }
+
+    function sendModalToWhatsApp() {
+      const name = document.getElementById("modalName").value || "Guest";
+      const phone = document.getElementById("modalPhone").value || "Not provided";
+      const vehicle = document.getElementById("modalVehicle").value;
+      const date = document.getElementById("modalDate").value || "Flexible";
+      const route = document.getElementById("modalRoute").value || "Custom Route";
+      const days = document.getElementById("modalDays").value || "1";
+
+      const text = `Hello DN Holidays! New Cab Booking Request:
+• Name: ${name}
+• Phone: ${phone}
+• Vehicle: ${vehicle}
+• Route: ${route}
+• Date: ${date} (${days} day/s)`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    // Set default date to tomorrow
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const isoDate = tomorrow.toISOString().split("T")[0];
+    document.getElementById("heroDate").value = isoDate;
+    document.getElementById("modalDate").value = isoDate;
+
+    // Initial render
+    renderFleet("all");
+  </script>
+</body>
+</html>
